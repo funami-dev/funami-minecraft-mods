@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "funami-harvest",
+	"version": "${version}",
+	"name": "Funami Harvest",
+	"description": "Right-click ripe crops to harvest and replant them.",
+	"authors": ["funami-dev"],
+	"contact": {
+		"sources": "https://github.com/funami-dev/funami-minecraft-mods"
+	},
+	"environment": "*",
+	"entrypoints": {
+		"main": ["dev.funami.harvest.HarvestMod"]
+	},
+	"depends": {
+		"fabricloader": ">=${loader_version}",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

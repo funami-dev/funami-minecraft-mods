@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "funami-treefeller",
+	"version": "${version}",
+	"name": "Funami Tree Feller",
+	"description": "Sneak while chopping a log with an axe to fell the whole tree.",
+	"authors": ["funami-dev"],
+	"contact": {
+		"sources": "https://github.com/funami-dev/funami-minecraft-mods"
+	},
+	"environment": "*",
+	"entrypoints": {
+		"main": ["dev.funami.treefeller.TreeFellerMod"]
+	},
+	"depends": {
+		"fabricloader": ">=${loader_version}",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

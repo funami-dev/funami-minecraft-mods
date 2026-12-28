@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "funami-coords",
+	"version": "${version}",
+	"name": "Funami Coords",
+	"description": "Shows your coordinates and facing direction on screen.",
+	"authors": ["funami-dev"],
+	"contact": {
+		"sources": "https://github.com/funami-dev/funami-minecraft-mods"
+	},
+	"environment": "client",
+	"entrypoints": {
+		"client": ["dev.funami.coords.CoordsMod"]
+	},
+	"depends": {
+		"fabricloader": ">=${loader_version}",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

@@ -1,0 +1,20 @@
+pluginManagement {
+	repositories {
+		maven {
+			name = 'Fabric'
+			url = 'https://maven.fabricmc.net/'
+		}
+		gradlePluginPortal()
+	}
+	plugins {
+		id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	}
+}
+
+rootProject.name = 'funami-minecraft-mods'
+
+// Jeder Ordner in mods/ mit einer build.gradle ist automatisch ein Mod.
+file('mods').listFiles().findAll { new File(it, 'build.gradle').exists() }.sort().each {
+	include it.name
+	project(":${it.name}").projectDir = it
+}

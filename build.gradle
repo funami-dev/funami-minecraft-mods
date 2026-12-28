@@ -1,0 +1,42 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' apply false
+}
+
+// Gemeinsame Einstellungen für alle Mods.
+subprojects {
+	apply plugin: 'net.fabricmc.fabric-loom'
+
+	dependencies {
+		minecraft "com.mojang:minecraft:${minecraft_version}"
+		implementation "net.fabricmc:fabric-loader:${loader_version}"
+		implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+	}
+
+	tasks.withType(JavaCompile).configureEach {
+		options.release = 25
+		options.encoding = 'UTF-8'
+	}
+
+	processResources {
+		def props = [
+			version          : project.version.toString(),
+			minecraft_version: minecraft_version,
+			loader_version   : loader_version
+		]
+		inputs.properties(props)
+		filesMatching('fabric.mod.json') {
+			expand(props)
+		}
+	}
+
+	// Ohne Version im Dateinamen, damit die Download-Links im README stabil bleiben.
+	tasks.named('jar') {
+		archiveFileName = "${project.name}.jar"
+	}
+}
+
+// Sammelt alle fertigen Jars in build/jars/
+tasks.register('collectJars', Sync) {
+	from subprojects.collect { it.tasks.named('jar') }
+	into layout.buildDirectory.dir('jars')
+}
