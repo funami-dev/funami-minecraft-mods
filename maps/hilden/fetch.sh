@@ -14,13 +14,13 @@ QUERY="[out:json][date:\"$STAND\"][timeout:180][maxsize:1000000000];
   rel[boundary=administrative][name=Hilden]($BBOX);
 );
 out geom qt;"
-for try in 1 2 3 4; do
+for try in $(seq 12); do
   if curl -fsS -m 300 -A "funami-map-builder/1.0" -H "Accept: application/json" \
       --data-urlencode "data=$QUERY" -o "$OUT/osm.json" https://overpass-api.de/api/interpreter; then
     break
   fi
-  [ "$try" = 4 ] && exit 1
-  sleep $((try * 20))
+  [ "$try" = 12 ] && exit 1
+  sleep 60  # der Server ist oft kurz überlastet
 done
 python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(len(d["elements"]), d.get("remark")); assert len(d["elements"]) > 10000' "$OUT/osm.json"
 gzip -9 "$OUT/osm.json"
