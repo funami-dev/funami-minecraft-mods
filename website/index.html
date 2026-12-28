@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funami Mods für Minecraft 26.3</title>
+<meta name="description" content="Kleine Fabric-Mods für Minecraft 26.3 zum Herunterladen: Kaffee, Ernten, Bäume fällen und Koordinaten.">
+<link rel="icon" href="coffee.png">
+<style>
+@font-face { font-family: Pixelify; src: url(pixelify-sans.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+:root { --ink: #23201c; --muted: #5a544b; --page: #ecebe4; --slot: #d3d1c7; --light: #fff; --dark: #8b877b; --green: #2f6b1f; --green-dark: #1e4a13; }
+body { font: 1.0625rem/1.55 system-ui, sans-serif; color: var(--ink); background: var(--page); }
+h1 { font-family: Pixelify, system-ui, sans-serif; font-weight: 600; line-height: 1.1; }
+h2, .button { font-weight: 700; line-height: 1.2; }
+img { image-rendering: pixelated; }
+a { color: var(--green); }
+:focus-visible { outline: 3px solid #1b4fb0; outline-offset: 3px; }
+.wrap { width: min(100% - 2.5rem, 60rem); margin-inline: auto; }
+header { background: #a9cdf2; padding-top: clamp(2.5rem, 8vw, 5rem); }
+header .wrap { padding-bottom: clamp(2rem, 6vw, 3.5rem); }
+h1 { font-size: clamp(3rem, 12vw, 6rem); }
+header p { font-size: 1.2rem; max-width: 32rem; margin-top: .75rem; }
+.ground { height: 64px; background: url(ground.png) 0 0 / 192px 64px repeat-x; image-rendering: pixelated; }
+main { padding-block: 2.5rem 4rem; }
+.mods { list-style: none; padding: 0; }
+.mods li { display: grid; grid-template-columns: 96px 1fr auto; gap: .5rem 1.5rem; align-items: center; padding-block: 1.5rem; border-bottom: 2px solid var(--slot); }
+.slot { width: 96px; height: 96px; display: grid; place-items: center; background: var(--slot); border: 4px solid; border-color: var(--dark) var(--light) var(--light) var(--dark); }
+.slot img { width: 64px; height: 64px; }
+h2 { font-size: 1.5rem; margin-bottom: .25rem; }
+.mods p { max-width: 34rem; }
+.mods .where { color: var(--muted); font-size: .95rem; margin-top: .25rem; }
+.button { display: inline-block; padding: .8rem 1.2rem; font-size: 1rem; color: #fff; background: var(--green); text-decoration: none; text-align: center; border: 4px solid; border-color: #5d9a4b var(--green-dark) var(--green-dark) #5d9a4b; }
+.button:hover { background: #26591a; }
+.button:active { border-color: var(--green-dark) #5d9a4b #5d9a4b var(--green-dark); }
+.install { margin-top: 3rem; }
+.install ol { padding-left: 1.4rem; margin-top: 1rem; max-width: 40rem; }
+.install li { margin-bottom: .6rem; }
+code { font: .92em ui-monospace, Menlo, monospace; background: var(--slot); padding: .1em .35em; overflow-wrap: anywhere; }
+footer { border-top: 2px solid var(--slot); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: .95rem; }
+@media (max-width: 40rem) {
+	.mods li { grid-template-columns: 72px 1fr; align-items: start; }
+	.slot { width: 72px; height: 72px; }
+	.slot img { width: 48px; height: 48px; }
+	.button { grid-column: 1 / -1; margin-top: .5rem; }
+}
+</style>
+</head>
+<body>
+<header>
+	<div class="wrap">
+		<h1>Funami Mods</h1>
+		<p>Kleine Mods für Minecraft 26.3 mit Fabric. Such dir aus, was du brauchst.</p>
+	</div>
+	<div class="ground"></div>
+</header>
+<main class="wrap">
+	<ul class="mods">
+		<li>
+			<div class="slot"><img src="coffee.png" alt="" width="64" height="64"></div>
+			<div>
+				<h2>Coffee</h2>
+				<p>Trink einen Kaffee und bekomm ein halbes Herz zurück. Die Tasse behältst du. Tasse: 5 Ziegel in U-Form. Kaffee: Tasse und Kakaobohnen.</p>
+				<p class="where">Im Mehrspieler: bei dir und auf dem Server installieren</p>
+			</div>
+			<a class="button" href="https://github.com/funami-dev/funami-minecraft-mods/releases/latest/download/funami-coffee.jar" aria-label="Coffee herunterladen">Herunterladen</a>
+		</li>
+		<li>
+			<div class="slot"><img src="harvest.png" alt="" width="64" height="64"></div>
+			<div>
+				<h2>Harvest</h2>
+				<p>Rechtsklick auf reife Pflanzen erntet sie und pflanzt sie gleich neu.</p>
+				<p class="where">Im Mehrspieler: nur auf dem Server nötig</p>
+			</div>
+			<a class="button" href="https://github.com/funami-dev/funami-minecraft-mods/releases/latest/download/funami-harvest.jar" aria-label="Harvest herunterladen">Herunterladen</a>
+		</li>
+		<li>
+			<div class="slot"><img src="treefeller.png" alt="" width="64" height="64"></div>
+			<div>
+				<h2>Tree Feller</h2>
+				<p>Schleich und bau einen Stamm mit der Axt ab, dann fällt der ganze Baum.</p>
+				<p class="where">Im Mehrspieler: nur auf dem Server nötig</p>
+			</div>
+			<a class="button" href="https://github.com/funami-dev/funami-minecraft-mods/releases/latest/download/funami-treefeller.jar" aria-label="Tree Feller herunterladen">Herunterladen</a>
+		</li>
+		<li>
+			<div class="slot"><img src="coords.png" alt="" width="64" height="64"></div>
+			<div>
+				<h2>Coords</h2>
+				<p>Zeigt oben links deine Koordinaten und die Blickrichtung. Mit <code>H</code> blendest du sie ein und aus.</p>
+				<p class="where">Im Mehrspieler: nur bei dir nötig</p>
+			</div>
+			<a class="button" href="https://github.com/funami-dev/funami-minecraft-mods/releases/latest/download/funami-coords.jar" aria-label="Coords herunterladen">Herunterladen</a>
+		</li>
+	</ul>
+	<section class="install">
+		<h2>So installierst du sie</h2>
+		<ol>
+			<li>Installiere den <a href="https://fabricmc.net/use/installer/">Fabric Loader</a> für Minecraft 26.3.</li>
+			<li>Lade die <a href="https://modrinth.com/mod/fabric-api">Fabric API</a> für 26.3 herunter. Alle Mods hier brauchen sie.</li>
+			<li>Leg die Fabric API und deine Mods in den Ordner <code>mods</code>.<br>Mac: <code>~/Library/Application Support/minecraft/mods</code><br>Windows: <code>%AppData%\.minecraft\mods</code></li>
+			<li>Starte im Minecraft Launcher das Fabric-Profil.</li>
+		</ol>
+	</section>
+</main>
+<footer>
+	<div class="wrap"><a href="https://github.com/funami-dev/funami-minecraft-mods">Quellcode</a> und <a href="https://github.com/funami-dev/funami-minecraft-mods/releases">ältere Versionen</a> auf GitHub. Kein offizielles Minecraft-Produkt, nicht von Mojang oder Microsoft.</div>
+</footer>
+</body>
+</html>
