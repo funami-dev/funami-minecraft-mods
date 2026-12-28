@@ -352,7 +352,8 @@ def main():
         x, z, r = (float(v) for v in a.around.split(","))
         todo = [(p, q) for p, q in todo if p * 512 - r < x < p * 512 + 512 + r and q * 512 - r < z < q * 512 + 512 + r]
     P.log("baue", len(todo), "Regionen")
-    with mp.get_context("fork").Pool(a.jobs) as pool:
+    # je Region ein frischer Prozess, damit die Dateien bei jedem Bau gleich sind
+    with mp.get_context("fork").Pool(a.jobs, maxtasksperchild=1) as pool:
         n = [v for v in pool.imap_unordered(region, todo, 1) if v]
     P.log("fertig:", len(n), "Regionen,", sum(n), "Chunks")
 
