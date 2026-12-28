@@ -39,5 +39,7 @@ Der Bau dauert auf 4 Kernen etwa 4 Minuten. `--around x,z,radius` baut nur einen
 
 Der Workflow `hilden.yml` baut die Welt bei jeder Änderung in diesem Ordner und vergleicht sie mit `getestet.bin`
 (Prüfsummen der im Spiel getesteten Welt). Auf `main` legt er das Release `hilden-v<VERSION>` an, falls es fehlt.
+`VERSION` folgt SemVer: Patch für Korrekturen, Minor für neue Inhalte, Major für eine neue Minecraft-Version oder verschobene Koordinaten.
+`hilden-v1` entspricht 1.0.0.
 Für eine neue Fassung: Welt bauen und testen, mit `vergleich.py … --schreiben` festhalten, `VERSION` erhöhen.
 Das Release wird nicht als „latest“ markiert, weil die Mod-Downloads darauf zeigen.
