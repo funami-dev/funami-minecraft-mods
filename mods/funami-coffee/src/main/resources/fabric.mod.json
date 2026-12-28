@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "funami-coffee",
+	"version": "${version}",
+	"name": "Funami Coffee",
+	"description": "Craft a cup, brew coffee and drink it to heal half a heart.",
+	"authors": ["funami-dev"],
+	"contact": {
+		"sources": "https://github.com/funami-dev/funami-minecraft-mods"
+	},
+	"environment": "*",
+	"entrypoints": {
+		"main": ["dev.funami.coffee.CoffeeMod"]
+	},
+	"depends": {
+		"fabricloader": ">=${loader_version}",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

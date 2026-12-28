@@ -8,7 +8,10 @@ Alle meine Minecraft-Mods an einem Ort, für **Minecraft 26.3** mit **Fabric**.
 |---|---|---|---|
 | **Funami Harvest** | Rechtsklick auf reife Pflanzen erntet sie und pflanzt sie neu | Server (oder Einzelspieler) | [Download](https://github.com/funami-dev/funami-minecraft-mods/releases/latest/download/funami-harvest.jar) |
 | **Funami Tree Feller** | Schleichen + Stamm mit der Axt abbauen fällt den ganzen Baum | Server (oder Einzelspieler) | [Download](https://github.com/funami-dev/funami-minecraft-mods/releases/latest/download/funami-treefeller.jar) |
+| **Funami Coffee** | Tasse und Kaffee: Trinken heilt ein halbes Herz, die Tasse bleibt übrig | Client **und** Server | [Download](https://github.com/funami-dev/funami-minecraft-mods/releases/latest/download/funami-coffee.jar) |
 | **Funami Coords** | Zeigt Koordinaten und Blickrichtung oben links, Taste `H` schaltet um | Client | [Download](https://github.com/funami-dev/funami-minecraft-mods/releases/latest/download/funami-coords.jar) |
+
+**Kaffee-Rezepte:** Tasse = 5 Ziegel in U-Form (oben links und rechts, unten drei). Kaffee = Tasse + Kakaobohnen.
 
 Ältere Versionen: [Releases](https://github.com/funami-dev/funami-minecraft-mods/releases)
 
