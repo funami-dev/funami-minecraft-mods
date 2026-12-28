@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Funami Mods für Minecraft 26.3</title>
-<meta name="description" content="Kleine Fabric-Mods für Minecraft 26.3 zum Herunterladen: Maulwurf, Kaffee, Ernten, Bäume fällen und Koordinaten. Dazu die Stadt Hilden als Karte.">
+<meta name="description" content="Kleine Fabric-Mods für Minecraft 26.3 zum Herunterladen: Maulwurf, Kaffee, Ernten, Bäume fällen und Koordinaten.">
 <link rel="icon" href="coffee.png">
 <style>
 @font-face { font-family: Pixelify; src: url(pixelify-sans.woff2) format("woff2"); font-weight: 600; font-display: swap; }
@@ -38,10 +38,6 @@ h2 { font-size: 1.5rem; margin-bottom: .25rem; }
 .install li { margin-bottom: .6rem; }
 code { font: .92em ui-monospace, Menlo, monospace; background: var(--slot); padding: .1em .35em; overflow-wrap: anywhere; }
 footer { border-top: 2px solid var(--slot); padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: .95rem; }
-.map { margin-top: 3rem; }
-.map .mods { border-top: 2px solid var(--slot); margin-top: 1rem; }
-.map .photo { display: block; width: 100%; height: auto; image-rendering: auto; margin-top: 1rem; }
-.map .credit { color: var(--muted); font-size: .95rem; margin-top: 1rem; max-width: 40rem; }
 @media (max-width: 40rem) {
 	.mods li { grid-template-columns: 72px 1fr; align-items: start; }
 	.slot { width: 72px; height: 72px; }
@@ -107,29 +103,13 @@ footer { border-top: 2px solid var(--slot); padding-block: 1.5rem 2.5rem; color:
 		</li>
 	</ul>
 	<section class="install">
-		<h2>So installierst du die Mods</h2>
+		<h2>So installierst du sie</h2>
 		<ol>
 			<li>Installiere den <a href="https://fabricmc.net/use/installer/">Fabric Loader</a> für Minecraft 26.3.</li>
 			<li>Lade die <a href="https://modrinth.com/mod/fabric-api">Fabric API</a> für 26.3 herunter. Alle Mods hier brauchen sie.</li>
 			<li>Leg die Fabric API und deine Mods in den Ordner <code>mods</code>.<br>Mac: <code>~/Library/Application Support/minecraft/mods</code><br>Windows: <code>%AppData%\.minecraft\mods</code></li>
 			<li>Starte im Minecraft Launcher das Fabric-Profil.</li>
 		</ol>
-	</section>
-	<section class="map">
-		<h2>Karte</h2>
-		<img class="photo" src="hilden.jpg" alt="Blick von oben auf die Innenstadt von Hilden in Minecraft, mit Häusern, Straßen und dem Teich im Stadtpark" width="1200" height="675">
-		<ul class="mods">
-			<li>
-				<div class="slot"><img src="hilden.png" alt="" width="64" height="64"></div>
-				<div>
-					<h2>Hilden</h2>
-					<p>Die ganze Stadt Hilden, ein Block ist ein Meter. Mit knapp 31.000 Gebäuden, Straßen, Bahn, Itter, Seen und Wald. Für Minecraft 26.3, ganz ohne Mods.</p>
-					<p class="where">ZIP, 96 MB. Entpacken und den Ordner <code>Hilden</code> in den Ordner <code>saves</code> legen.<br>Mac: <code>~/Library/Application Support/minecraft/saves</code><br>Windows: <code>%AppData%\.minecraft\saves</code></p>
-				</div>
-				<a class="button" href="https://github.com/funami-dev/funami-minecraft-mods/releases/download/hilden-v1/Hilden.zip" aria-label="Karte Hilden herunterladen">Herunterladen</a>
-			</li>
-		</ul>
-		<p class="credit">Daten: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap-Mitwirkende</a>, Geobasis NRW, Copernicus DEM (© DLR, Airbus). Innenräume, Fenster, viele Farben und die meisten Bäume sind erfunden.</p>
 	</section>
 </main>
 <footer>

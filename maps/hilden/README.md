@@ -37,7 +37,7 @@ Der Bau dauert auf 4 Kernen etwa 4 Minuten. `--around x,z,radius` baut nur einen
 
 ## Veröffentlichen
 
-Der Workflow `hilden.yml` baut die Welt bei jeder Änderung in diesem Ordner und vergleicht sie mit `pruefsumme.txt`
-(Inhalt der im Spiel getesteten Welt). Auf `main` legt er das Release `hilden-v<VERSION>` an, falls es fehlt.
-Für eine neue Fassung: Welt bauen und testen, neue Summe mit `pruefsumme.py` eintragen, `VERSION` erhöhen.
+Der Workflow `hilden.yml` baut die Welt bei jeder Änderung in diesem Ordner und vergleicht sie mit `getestet.bin`
+(Prüfsummen der im Spiel getesteten Welt). Auf `main` legt er das Release `hilden-v<VERSION>` an, falls es fehlt.
+Für eine neue Fassung: Welt bauen und testen, mit `vergleich.py … --schreiben` festhalten, `VERSION` erhöhen.
 Das Release wird nicht als „latest“ markiert, weil die Mod-Downloads darauf zeigen.

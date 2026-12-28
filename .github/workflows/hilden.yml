@@ -34,9 +34,7 @@ jobs:
           path: Hilden.zip
           retention-days: 7
       - name: Mit der getesteten Welt vergleichen
-        run: |
-          python3 maps/hilden/pruefsumme.py Hilden | tee ist.txt
-          diff ist.txt maps/hilden/pruefsumme.txt
+        run: python3 maps/hilden/vergleich.py Hilden
 
   release:
     if: github.ref == 'refs/heads/main'
