@@ -7,6 +7,7 @@ import numpy as np
 import shapely
 from scipy import ndimage as ndi
 from shapely.geometry import LineString, Point
+from shapely.ops import unary_union
 
 import layers as L
 from geo import D, W, X0, Y_OFF, Z0, Osm, burn, load_lod2, terrain
@@ -69,12 +70,35 @@ def prepare(osm_file, tif, lod2_dir):
     RH = burn(raised, "f4", -999)
     yard = burn(yard).astype(bool)
     bed = ndi.binary_closing(yard, np.ones((13, 13))) & ~built
+    deck = burn([(g, 1) for w in ways if w["bridge"] for g, _ in L.seg_shapes(w, 0.9, 1.2)]).astype(bool)
+    bed &= ~deck
     gap = bed & (RH < -900)
     RH[gap] = ndi.grey_dilation(RH, size=13)[gap]
     bed = ndi.binary_erosion(bed, np.ones((5, 5)))
     on = RH > -900
+    # Durchfahrten unter Brücken bleiben auf der Höhe des unteren Weges, außer wo der obere Weg auf dem Damm liegt
+    lane = []
+    zones = unary_union([z for w in ways for z in w["under"]])
+    shapely.prepare(zones)
+    for w in ways:
+        if w["skip"] or w["bridge"] or w["tunnel"]:
+            continue
+        # auch das nächste Teilstück derselben Straße, das selbst keine Brücke mehr quert
+        level = w["k"] != "rail" and np.abs(w["h"] - w["g"]).max() <= 0.25 and zones.intersects(w["line"])
+        if w["under"] or level:
+            zone = zones if level else unary_union(w["under"])
+            lane += [(g, h) for g, h in L.seg_shapes(w, 1.5 if w["k"] == "car" else 0.6) if g.intersects(zone)]
+    LANE = burn(sorted(lane, key=lambda k: -k[1]), "f4", -999)
+    core = burn([(g, 1) for w in ways if not w["bridge"] and not w["tunnel"] and not w["under"] and np.abs(w["h"] - w["g"]).max() > 0.25
+                 for g, _ in L.seg_shapes(w)]).astype(bool) & ~deck
+    core = ndi.binary_opening(core, np.ones((3, 3)))  # keine dünnen Reste neben der Brücke stehen lassen
+    lane = (LANE > -900) & ~core
     F[on] = RH[on]
-    hold = (burn(blocked) > 0) | built | on
+    F[lane] = LANE[lane]
+    bed &= ~lane
+    hold = (burn(blocked) > 0) | built | on | lane
+    on &= ~lane
+    del LANE, core
     # Böschungen 1:1 an Dämmen und Einschnitten
     for _ in range(9):
         F = np.where(hold, F, np.maximum(F, ndi.grey_dilation(np.where(on, F, -999), size=3) - 1).astype("f4"))
@@ -385,7 +409,7 @@ def prepare(osm_file, tif, lod2_dir):
 
     # ---------------------------------------------------------------- Gebäude
     from houses import plan_buildings
-    plan_buildings(s, raw, osmb, osm, H, S, C, SL, WL, kind, lawn, B, log)
+    plan_buildings(s, raw, osmb, osm, H, S, C, SL, WL, kind, lawn, B, log, deck)
     BID, BTOP = s["BID"], s["BTOP"]
     lawn &= BID == 0
     # dicht bebaute Innenstadt: Lücken ohne eigene Angabe sind gepflastert, nicht grün
@@ -452,6 +476,9 @@ def prepare(osm_file, tif, lod2_dir):
     s["trees"] = trees
     from things import collect
     collect(s, osm, objs, S, H, SL, kind, BID, water, LN, walk, decks, nodes_dir, near, B)
+    clear = lambda x, z: not deck[z - Z0, x - X0]  # nichts durch Brücken wachsen lassen
+    s["trees"] = trees = [t for t in trees if clear(t[0], t[1])]
+    objs = [o for o in objs if clear(o[1], o[2])]
     s["objs"] = objs
     inside = burn([(osm.border, 1)]).astype(bool) | s.pop("extra")
     s.update(H=H, S=S, C=C, SL=SL, WL=WL, LN=LN, LH=LH, inside=inside, kind=kind, forest=forest, plat=plat, names=B.names)

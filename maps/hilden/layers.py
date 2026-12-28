@@ -149,9 +149,10 @@ def network(osm, ground):
     h = g.copy()
     tree = STRtree([w["line"] for w in ways])
 
-    def at(w, p):
+    def at(w, p, r=0.0):
+        """Höhe des Weges am Punkt p, mit r der höchste Wert im Umkreis"""
         d = np.hypot(P[w["ids"], 0] - p.x, P[w["ids"], 1] - p.y)
-        return h[w["ids"][int(np.argmin(d))]]
+        return h[w["ids"]][d <= max(r, d.min() + 0.01)].max()
 
     def crossings(w, want):
         own = set(w["ids"])
@@ -178,13 +179,19 @@ def network(osm, ground):
                     h[j] = c
                     heapq.heappush(q, (-sign * c, j))
 
+    # Als Tunnel erfasste Wege, die in Wahrheit unter einer Brücke liegen, sind normale Wege
+    big = lambda o: not o["tunnel"] and o["k"] != "foot"
+    for w in ways:
+        if w["tunnel"] and not any(True for _ in crossings(w, lambda o: big(o) and not o["bridge"])) and any(True for _ in crossings(w, lambda o: big(o) and o["bridge"])):
+            w["tunnel"] = False
+
     for lay in (1, 2, 3):
         start = []
         for w in ways:
             if w["bridge"] and w["layer"] == lay:
                 need = max(h[w["ids"][0]], h[w["ids"][-1]])
                 for o, p in crossings(w, lambda o: not o["tunnel"] and (o["layer"] if o["bridge"] else 0) < lay):
-                    need = max(need, at(o, p) + {"rail": 6.5, "car": 5.5, "foot": 4.5}[o["k"]])
+                    need = max(need, at(o, p, w["w"] / 2 + 6) + {"rail": 6.5, "car": 6.0, "foot": 5.0}[o["k"]])
                 for i in w["ids"]:
                     if h[i] < need:
                         h[i] = need
@@ -202,7 +209,7 @@ def network(osm, ground):
         for w in ways:  # Brücken bleiben mindestens so hoch wie nötig
             if w["bridge"] and w["k"] == "rail":
                 for o, p in crossings(w, lambda o: not o["tunnel"] and not o["bridge"]):
-                    need = at(o, p) + {"rail": 6.5, "car": 5.0, "foot": 4.0}[o["k"]]
+                    need = at(o, p, w["w"] / 2 + 6) + {"rail": 6.5, "car": 6.0, "foot": 5.0}[o["k"]]
                     for i in w["ids"]:
                         h[i] = max(h[i], need)
         spread(ri.tolist(), 1)
@@ -220,6 +227,13 @@ def network(osm, ground):
                 h[i] = min(h[i], need)
             start += w["ids"]
     spread(start, -1)
+    # Wege unter Brücken: Umkreis jeder Querung merken, dort darf kein Damm den Weg verschütten
+    for w in ways:
+        w["under"] = []
+    for w in ways:
+        if w["bridge"]:
+            for o, p in crossings(w, lambda o: not o["tunnel"] and not o["bridge"]):
+                o["under"].append(p.buffer(w["w"] / 2 + 14))
     for w in ways:
         w["h"] = h[w["ids"]]
         w["g"] = g[w["ids"]]

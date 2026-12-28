@@ -84,7 +84,7 @@ def rasterize(polys):
     return x0, z0, m, Z, G
 
 
-def plan_buildings(s, raw, osmb, osm, H, S, C, SL, WL, kind, lawn, B, log):
+def plan_buildings(s, raw, osmb, osm, H, S, C, SL, WL, kind, lawn, B, log, deck):
     O = burn([(g, i + 1) for i, (g, _) in enumerate(osmb)], "i4")
     grid = burn([(s["border"], 1)]).astype(bool)
     BID = np.zeros((D, W), "i4")
@@ -99,7 +99,10 @@ def plan_buildings(s, raw, osmb, osm, H, S, C, SL, WL, kind, lawn, B, log):
         if x0 < X0 + 16 or z0 < Z0 + 16 or x0 + w > X0 + W - 16 or z0 + d > Z0 + D - 16:
             return
         sl = (slice(z0 - Z0, z0 - Z0 + d), slice(x0 - X0, x0 - X0 + w))
-        m &= BID[sl] == 0
+        # LoD2 führt auch Brücken als Bauwerk; die entstehen schon aus dem Wegenetz
+        if m.any() and deck[sl][m].mean() > 0.35:
+            return
+        m &= (BID[sl] == 0) & ~deck[sl]
         lab, n = ndi.label(m)
         if n > 1:  # Splitter weglassen
             cnt = np.bincount(lab.ravel())
