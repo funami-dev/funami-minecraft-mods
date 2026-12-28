@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "funami-mole",
+	"version": "${version}",
+	"name": "Funami Mole",
+	"description": "Adds moles that dig narrow tunnels, build molehills and come out at night.",
+	"authors": ["funami-dev"],
+	"contact": {
+		"sources": "https://github.com/funami-dev/funami-minecraft-mods"
+	},
+	"environment": "*",
+	"entrypoints": {
+		"main": ["dev.funami.mole.MoleMod"],
+		"client": ["dev.funami.mole.client.MoleModClient"]
+	},
+	"depends": {
+		"fabricloader": ">=${loader_version}",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
