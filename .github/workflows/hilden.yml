@@ -1,0 +1,66 @@
+name: Hilden
+
+# Baut die Hilden-Karte und legt sie auf main als Release ab, falls es für maps/hilden/VERSION noch keins gibt.
+on:
+  push:
+    paths:
+      - maps/hilden/**
+      - .github/workflows/hilden.yml
+
+permissions:
+  contents: read
+
+jobs:
+  welt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: funami-dev/dampf
+          ref: 6a0c38661bca8b11897754dba87c72d0be6dc15d
+          path: dampf
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install -r maps/hilden/requirements.txt
+      - run: bash maps/hilden/fetch.sh "$RUNNER_TEMP/daten"
+      - run: python3 maps/hilden/build.py --data "$RUNNER_TEMP/daten" --lod2 dampf/games/hilden/public/data --out Hilden
+      - name: Mit der getesteten Welt vergleichen
+        run: |
+          python3 maps/hilden/pruefsumme.py Hilden | tee ist.txt
+          diff ist.txt maps/hilden/pruefsumme.txt
+      - run: zip -qr Hilden.zip Hilden
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Hilden
+          path: Hilden.zip
+          retention-days: 7
+
+  release:
+    if: github.ref == 'refs/heads/main'
+    needs: welt
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: release-hilden
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: Hilden
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(cat maps/hilden/VERSION)
+          tag="hilden-v$version"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag existiert bereits. Für ein neues Release maps/hilden/VERSION erhöhen."
+            exit 0
+          fi
+          gh release create "$tag" Hilden.zip \
+            --target "$GITHUB_SHA" \
+            --title "Karte Hilden v$version (Minecraft 26.3)" \
+            --notes-file maps/hilden/release.md \
+            --latest=false

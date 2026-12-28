@@ -6,7 +6,9 @@ set -euo pipefail
 OUT="${1:?Zielordner angeben}"
 mkdir -p "$OUT"
 BBOX=51.13,6.86,51.21,6.99
-QUERY="[out:json][timeout:180][maxsize:1000000000];
+# Fester Datenstand, damit immer dieselbe Welt entsteht. Für neuere Daten STAND ändern.
+STAND=2026-12-28T15:10:36Z
+QUERY="[out:json][date:\"$STAND\"][timeout:180][maxsize:1000000000];
 (
   nwr[~\"^(highway|building|building:part|landuse|natural|leisure|amenity|waterway|water|railway|barrier|man_made|power|historic|tourism|entrance|crossing|shop|emergency|advertising|playground|public_transport|bridge|sport|area:highway)\$\"~\".\"]($BBOX);
   rel[boundary=administrative][name=Hilden]($BBOX);

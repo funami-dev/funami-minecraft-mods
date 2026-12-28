@@ -17,7 +17,7 @@ Hausnummern sowie Namen von Personen und Firmen kommen nicht vor.
 ## Neu bauen
 
 ```bash
-pip install numpy scipy shapely pyproj rasterio pillow
+pip install -r maps/hilden/requirements.txt
 bash maps/hilden/fetch.sh daten
 python3 maps/hilden/build.py --data daten --lod2 ../dampf/games/hilden/public/data --out Hilden
 python3 maps/hilden/karte.py Hilden_karte karte.png   # Draufsicht
@@ -34,3 +34,10 @@ Der Bau dauert auf 4 Kernen etwa 4 Minuten. `--around x,z,radius` baut nur einen
 | `houses.py` | Gebäude: Dach, Wände, Fenster, Geschosse, Türen |
 | `things.py` | Laternen, Bänke, Haltestellen, Spielgeräte, Straßenschilder, Bäume |
 | `build.py`, `mc.py` | Welt im Format von Minecraft 26.3 schreiben |
+
+## Veröffentlichen
+
+Der Workflow `hilden.yml` baut die Welt bei jeder Änderung in diesem Ordner und vergleicht sie mit `pruefsumme.txt`
+(Inhalt der im Spiel getesteten Welt). Auf `main` legt er das Release `hilden-v<VERSION>` an, falls es fehlt.
+Für eine neue Fassung: Welt bauen und testen, neue Summe mit `pruefsumme.py` eintragen, `VERSION` erhöhen.
+Das Release wird nicht als „latest“ markiert, weil die Mod-Downloads darauf zeigen.
