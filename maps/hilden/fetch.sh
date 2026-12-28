@@ -11,7 +11,7 @@ QUERY="[out:json][timeout:180][maxsize:1000000000];
   nwr[~\"^(highway|building|building:part|landuse|natural|leisure|amenity|waterway|water|railway|barrier|man_made|power|historic|tourism|entrance|crossing|shop|emergency|advertising|playground|public_transport|bridge|sport|area:highway)\$\"~\".\"]($BBOX);
   rel[boundary=administrative][name=Hilden]($BBOX);
 );
-out tags geom qt;"
+out geom qt;"
 for try in 1 2 3 4; do
   if curl -fsS -m 300 -A "funami-map-builder/1.0" -H "Accept: application/json" \
       --data-urlencode "data=$QUERY" -o "$OUT/osm.json" https://overpass-api.de/api/interpreter; then
