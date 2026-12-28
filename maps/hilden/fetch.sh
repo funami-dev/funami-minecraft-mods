@@ -1,25 +1,27 @@
 #!/bin/bash
-# Erkundet, welche Datensätze erreichbar sind.
-set -uo pipefail
-OUT="${1:?Zielordner angeben}"; mkdir -p "$OUT"; cd "$OUT"
-B=https://www.opengeodata.nrw.de/produkte/geobasis
-get() { curl -sL -m 45 --connect-timeout 15 -o "$1" -w "$1 %{http_code} %{size_download} %{time_total}s %{errormsg} $2\n" "$2" >> status.txt; }
-get nrw_hm "$B/hm/index.json" &
-get nrw_dgm "$B/hm/dgm1_tiff/dgm1_tiff/index.json" &
-get nrw_ndom "$B/hm/ndom50_tiff/ndom50_tiff/index.json" &
-get nrw_lod2 "$B/3dg/lod2_gml/lod2_gml/LoD2_32_355_5670_1_NW.gml" &
-get nrw_dop "$B/lusat/akt/dop/dop_jp2_f10/index.json" &
-get wcs_dgm "https://www.wcs.nrw.de/geobasis/wcs_nw_dgm?SERVICE=WCS&REQUEST=GetCapabilities&VERSION=2.0.1" &
-get wcs_dom "https://www.wcs.nrw.de/geobasis/wcs_nw_dom?SERVICE=WCS&REQUEST=GetCapabilities&VERSION=2.0.1" &
-get wms_dop "https://www.wms.nrw.de/geobasis/wms_nw_dop?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.3.0" &
-get geofabrik "https://download.geofabrik.de/europe/germany/nordrhein-westfalen/duesseldorf-regbez-updates/state.txt" &
-get overpass "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%3Brel%5Bname%3DHilden%5D%5Bboundary%3Dadministrative%5D%3Bout%20ids%3B" &
-get overture "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/?list-type=2&delimiter=/&prefix=release/" &
-get copdem "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N51_00_E006_00_DEM/Copernicus_DSM_COG_10_N51_00_E006_00_DEM.tif" &
-wait
-for f in nrw_* wcs_* wms_*; do
-  [ -s "$f" ] || continue
-  grep -oE '[^"<> /]*32_?35[0-9]_?56(6|7)[0-9][^"<> ]*' "$f" | sort -u > "$f.hilden"
-  [ "$(stat -c %s "$f")" -gt 300000 ] && head -c 3000 "$f" > "$f.head" && rm "$f"
+# Holt die offenen Daten für die Hilden-Karte: OpenStreetMap (Overpass) und Gelände (Copernicus GLO-30).
+# Die Gebäude (LoD2, Geobasis NRW) stammen aus dem Repo funami-dev/dampf, siehe README.
+# Aufruf: bash maps/hilden/fetch.sh <arbeitsordner>
+set -euo pipefail
+OUT="${1:?Zielordner angeben}"
+mkdir -p "$OUT"
+BBOX=51.13,6.86,51.21,6.99
+QUERY="[out:json][timeout:180][maxsize:1000000000];
+(
+  nwr[~\"^(highway|building|building:part|landuse|natural|leisure|amenity|waterway|water|railway|barrier|man_made|power|historic|tourism|entrance|crossing|shop|emergency|advertising|playground|public_transport|bridge|sport|area:highway)\$\"~\".\"]($BBOX);
+  rel[boundary=administrative][name=Hilden]($BBOX);
+);
+out tags geom qt;"
+for try in 1 2 3 4; do
+  if curl -fsS -m 300 -A "funami-map-builder/1.0" -H "Accept: application/json" \
+      --data-urlencode "data=$QUERY" -o "$OUT/osm.json" https://overpass-api.de/api/interpreter; then
+    break
+  fi
+  [ "$try" = 4 ] && exit 1
+  sleep $((try * 20))
 done
-cat status.txt
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(len(d["elements"]), d.get("remark")); assert len(d["elements"]) > 10000' "$OUT/osm.json"
+gzip -9 "$OUT/osm.json"
+curl -fsS -o "$OUT/copernicus.tif" \
+  https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N51_00_E006_00_DEM/Copernicus_DSM_COG_10_N51_00_E006_00_DEM.tif
+ls -l "$OUT"
