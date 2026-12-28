@@ -48,3 +48,7 @@ Der Build findet neue Ordner automatisch.
 ### Andere Minecraft-Version
 
 `minecraft_version` und `fabric_api_version` in `gradle.properties` ändern. Passende Werte stehen auf [fabricmc.net/develop](https://fabricmc.net/develop).
+
+## Karten
+
+[Hilden](maps/hilden/README.md): die ganze Stadt im Maßstab 1:1 als fertige Welt, berechnet aus offenen Geodaten.

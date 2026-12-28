@@ -1,6 +1,6 @@
 name: Hilden-Daten
 
-# Holt die offenen Geodaten für die Hilden-Karte. Läuft nur, wenn sich das Skript ändert.
+# Holt die offenen Geodaten für die Hilden-Karte und legt sie als Artefakt ab. Läuft nur, wenn sich das Skript ändert.
 on:
   push:
     paths:
