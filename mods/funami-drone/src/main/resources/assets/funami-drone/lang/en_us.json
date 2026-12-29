@@ -1,0 +1,18 @@
+{
+	"entity.funami-drone.drone": "Drone",
+	"item.funami-drone.drone": "Drone",
+	"item.funami-drone.controller": "Drone Controller",
+	"key.funami-drone.return": "Drone: return to me",
+	"funami-drone.battery": "Battery: %s%%",
+	"funami-drone.message.none": "No drone of yours nearby. Place one first.",
+	"funami-drone.message.empty": "Battery empty. Right-click the drone with redstone.",
+	"funami-drone.message.crashed": "Drone crashed at %s / %s / %s",
+	"funami-drone.hud.sport": "SPORT",
+	"funami-drone.hud.height": "Height %s m",
+	"funami-drone.hud.distance": "Distance %s m",
+	"funami-drone.hud.speed": "%s km/h",
+	"funami-drone.hud.landing": "Battery empty, landing",
+	"funami-drone.hud.lost": "Signal lost, returning",
+	"funami-drone.hud.returning": "Returning",
+	"funami-drone.hud.low": "Battery low"
+}

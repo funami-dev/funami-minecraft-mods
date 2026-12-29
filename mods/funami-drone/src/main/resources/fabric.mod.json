@@ -1,0 +1,34 @@
+{
+	"schemaVersion": 1,
+	"id": "funami-drone",
+	"version": "${version}",
+	"name": "Funami Drone",
+	"description": "A camera drone and a controller to fly it and look through its camera.",
+	"authors": [
+		"funami-dev"
+	],
+	"contact": {
+		"sources": "https://github.com/funami-dev/funami-minecraft-mods"
+	},
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"dev.funami.drone.DroneMod"
+		],
+		"client": [
+			"dev.funami.drone.client.DroneModClient"
+		]
+	},
+	"mixins": [
+		{
+			"config": "funami-drone.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=${loader_version}",
+		"minecraft": "~${minecraft_version}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
