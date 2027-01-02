@@ -27,7 +27,7 @@ public class DroneModClient implements ClientModInitializer {
 	static final KeyMapping RETURN_KEY = new KeyMapping("key.funami-drone.return", InputConstants.KEY_R, KeyMapping.Category.MISC);
 
 	private static final List<Identifier> HIDDEN_WHILE_FLYING = List.of(
-			VanillaHudElements.CROSSHAIR, VanillaHudElements.INFO_BAR, VanillaHudElements.INFO_BAR_FOREGROUND,
+			VanillaHudElements.CROSSHAIR, VanillaHudElements.INFO_BAR,
 			VanillaHudElements.EXPERIENCE_LEVEL, VanillaHudElements.HELD_ITEM_TOOLTIP);
 
 	private static final Set<Drone> HUMMING = Collections.newSetFromMap(new WeakHashMap<>());
